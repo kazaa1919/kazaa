@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn Chinese Pinyin</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f7f5f0;--surface:#fff;--ink:#222a33;--muted:#6c7581;--line:#e4e0d6;--ini:#0f5fa8;--inibg:#e5effa;--fin:#c4501b;--finbg:#fbece3;--ok:#177a45;--okbg:#e0f3e8;--no:#b3261e;--nobg:#fde7e5;--acc:#0f5fa8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--surface:#1c2128;--ink:#e9edf2;--muted:#98a2ae;--line:#2d3540;--ini:#7db4ee;--inibg:#18283c;--fin:#ff9d6b;--finbg:#3a2418;--ok:#6fe0a6;--okbg:#173326;--no:#ff9a92;--nobg:#3a1f1d;--acc:#7db4ee}}
+:root[data-theme="dark"]{--bg:#14171c;--surface:#1c2128;--ink:#e9edf2;--muted:#98a2ae;--line:#2d3540;--ini:#7db4ee;--inibg:#18283c;--fin:#ff9d6b;--finbg:#3a2418;--ok:#6fe0a6;--okbg:#173326;--no:#ff9a92;--nobg:#3a1f1d;--acc:#7db4ee}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 14px 56px}
+h1{font-size:1.5rem;margin:0}
+.sub{color:var(--muted);margin:2px 0 14px;font-size:.92rem}
+button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs small{opacity:.75;margin-left:4px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:.9rem;color:var(--muted)}
+h2{font-size:1.05rem;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.card{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:12px;border:1px solid transparent;text-align:center;line-height:1.35}
+.card.i{background:var(--inibg)}.card.f{background:var(--finbg)}
+.card .p{font-size:1.5rem;font-weight:700}
+.card.i .p{color:var(--ini)}.card.f .p{color:var(--fin)}
+.card .z{font-size:.95rem;color:var(--muted)}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;margin:12px 0}
+.tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.tone{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.tone svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.tone svg path{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.tone svg line{stroke:var(--line);stroke-width:1}
+.big{font-size:2.2rem;line-height:1.2}
+.mut{color:var(--muted);font-size:.85rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.q .big{font-size:3rem}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.opts button{font-size:1.2rem;padding:14px 8px}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.fb{min-height:3.4em;margin-top:12px}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.score{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);margin-bottom:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Learn Chinese Pinyin</h1>
+<p class="sub">Tap any card to hear how it sounds.</p>
+
+<div class="tabs" role="tablist">
+<button role="tab" id="t0" aria-selected="true" data-t="0">Chart<small>拼音表</small></button>
+<button role="tab" id="t1" aria-selected="false" data-t="1">Tones<small>聲調</small></button>
+<button role="tab" id="t2" aria-selected="false" data-t="2">Practice<small>練習</small></button>
+</div>
+
+<div class="bar">
+<label><input type="checkbox" id="zy"> Show Zhuyin 注音</label>
+<span id="vmsg" role="status"></span>
+</div>
+
+<div id="p0">
+<h2>Initials (the starting sound)</h2>
+<div class="grid" id="ini"></div>
+<h2>Finals (the ending sound)</h2>
+<div class="grid" id="fin"></div>
+<div class="note"><b>Good to know:</b> After j, q and x, the letter ü is written as u (for example qù, "to go"), but it is still pronounced ü. Syllables like zhi, chi, shi, ri, zi, ci, si, yi, wu and yu are read as one complete sound on their own.</div>
+</div>
+
+<div id="p1" hidden>
+<h2>The four tones, plus the neutral tone</h2>
+<div class="tones" id="tones"></div>
+<div class="note"><b>Where to put the tone mark:</b> If there is an <b>a</b>, mark it. If there is no a, mark <b>o</b> or <b>e</b>. In <b>iu</b> and <b>ui</b>, mark the second letter (liù, huí). If there is only one vowel, mark that one. When <b>i</b> gets a tone mark, drop its dot (yī).</div>
+<div class="note">The same sounds with a different tone are different words. Practice all five on <b>ma</b> first.</div>
+</div>
+
+<div id="p2" hidden>
+<div class="tabs" id="modes">
+<button aria-pressed="true" data-m="a" class="pri">See it, pick the pinyin</button>
+<button aria-pressed="false" data-m="b">Hear it, pick the word</button>
+</div>
+<div class="score"><span id="sc">Correct 0 / 0</span><span id="st">Streak 0</span></div>
+<div class="q">
+<div id="prompt"></div>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb" role="status"></div>
+<button class="pri" id="next" hidden>Next</button>
+</div>
+</div>
+</main>
+
+<script>
+(function(){
+function $(i){return document.getElementById(i);}
+var INI=[["b","ㄅ","波"],["p","ㄆ","坡"],["m","ㄇ","摸"],["f","ㄈ","佛"],["d","ㄉ","得"],["t","ㄊ","特"],["n","ㄋ","呢"],["l","ㄌ","勒"],["g","ㄍ","哥"],["k","ㄎ","科"],["h","ㄏ","喝"],["j","ㄐ","雞"],["q","ㄑ","七"],["x","ㄒ","西"],["zh","ㄓ","知"],["ch","ㄔ","吃"],["sh","ㄕ","詩"],["r","ㄖ","日"],["z","ㄗ","資"],["c","ㄘ","雌"],["s","ㄙ","思"]];
+var FIN=[["a","ㄚ","啊"],["o","ㄛ","喔"],["e","ㄜ","鵝"],["i","ㄧ","衣"],["u","ㄨ","屋"],["ü","ㄩ","魚"],["ai","ㄞ","愛"],["ei","ㄟ","黑"],["ao","ㄠ","熬"],["ou","ㄡ","歐"],["an","ㄢ","安"],["en","ㄣ","恩"],["ang","ㄤ","昂"],["eng","ㄥ","風"],["ong","ㄨㄥ","東"],["er","ㄦ","二"],["ia","ㄧㄚ","呀"],["ie","ㄧㄝ","爺"],["iao","ㄧㄠ","腰"],["iu","ㄧㄡ","優"],["ian","ㄧㄢ","煙"],["in","ㄧㄣ","音"],["iang","ㄧㄤ","央"],["ing","ㄧㄥ","英"],["iong","ㄩㄥ","雍"],["ua","ㄨㄚ","蛙"],["uo","ㄨㄛ","窩"],["uai","ㄨㄞ","歪"],["ui","ㄨㄟ","威"],["uan","ㄨㄢ","彎"],["un","ㄨㄣ","溫"],["uang","ㄨㄤ","汪"],["üe","ㄩㄝ","月"],["üan","ㄩㄢ","冤"],["ün","ㄩㄣ","雲"]];
+var TONES=[["1st tone","High and flat","mā","媽","ㄇㄚ","mother","5,5"],["2nd tone","Rising, like asking \"huh?\"","má","麻","ㄇㄚˊ","hemp","3,5"],["3rd tone","Dips down, then rises","mǎ","馬","ㄇㄚˇ","horse","2,1,4"],["4th tone","Sharp fall, like a command","mà","罵","ㄇㄚˋ","to scold","5,1"],["Neutral tone","Short and light","ma","嗎","ㄇㄚ˙","question word","3,3"]];
+var WORDS=[["你好","nǐ hǎo","ㄋㄧˇ ㄏㄠˇ","hello"],["謝謝","xiè xie","ㄒㄧㄝˋ ㄒㄧㄝ˙","thank you"],["再見","zài jiàn","ㄗㄞˋ ㄐㄧㄢˋ","goodbye"],["老師","lǎo shī","ㄌㄠˇ ㄕ","teacher"],["學生","xué shēng","ㄒㄩㄝˊ ㄕㄥ","student"],["朋友","péng yǒu","ㄆㄥˊ ㄧㄡˇ","friend"],["水","shuǐ","ㄕㄨㄟˇ","water"],["飯","fàn","ㄈㄢˋ","rice, meal"],["茶","chá","ㄔㄚˊ","tea"],["蘋果","píng guǒ","ㄆㄧㄥˊ ㄍㄨㄛˇ","apple"],["學校","xué xiào","ㄒㄩㄝˊ ㄒㄧㄠˋ","school"],["中文","zhōng wén","ㄓㄨㄥ ㄨㄣˊ","Chinese language"],["台灣","tái wān","ㄊㄞˊ ㄨㄢ","Taiwan"],["今天","jīn tiān","ㄐㄧㄣ ㄊㄧㄢ","today"],["明天","míng tiān","ㄇㄧㄥˊ ㄊㄧㄢ","tomorrow"],["媽媽","mā ma","ㄇㄚ ㄇㄚ˙","mom"],["爸爸","bà ba","ㄅㄚˋ ㄅㄚ˙","dad"],["好吃","hǎo chī","ㄏㄠˇ ㄔ","delicious"],["對不起","duì bù qǐ","ㄉㄨㄟˋ ㄅㄨˋ ㄑㄧˇ","sorry"],["請問","qǐng wèn","ㄑㄧㄥˇ ㄨㄣˋ","excuse me, may I ask"],["我","wǒ","ㄨㄛˇ","I, me"],["愛","ài","ㄞˋ","love"],["家","jiā","ㄐㄧㄚ","home"],["書","shū","ㄕㄨ","book"],["貓","māo","ㄇㄠ","cat"],["狗","gǒu","ㄍㄡˇ","dog"],["山","shān","ㄕㄢ","mountain"],["太陽","tài yáng","ㄊㄞˋ ㄧㄤˊ","sun"]];
+
+var voice=null,canSpeak=("speechSynthesis" in window);
+function pickVoice(){if(!canSpeak)return;var v=speechSynthesis.getVoices()||[];voice=v.filter(function(x){return /^zh[-_]TW/i.test(x.lang);})[0]||v.filter(function(x){return /^zh/i.test(x.lang);})[0]||null;}
+if(canSpeak){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function say(t){
+if(!canSpeak){$("vmsg").textContent="Audio is not supported in this browser.";return;}
+try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="zh-TW";u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u);
+$("vmsg").textContent=voice?"":"(No Chinese voice found on this device, so the sound may be off.)";}catch(e){}
+}
+function showZy(){return $("zy").checked;}
+
+function cardHtml(c,cls){return '<button class="card '+cls+'" data-s="'+c[2]+'" aria-label="Play '+c[0]+'"><span class="p">'+c[0]+'</span>'+(showZy()?'<span class="z">'+c[1]+'</span>':'')+'</button>';}
+function drawChart(){$("ini").innerHTML=INI.map(function(c){return cardHtml(c,"i");}).join("");$("fin").innerHTML=FIN.map(function(c){return cardHtml(c,"f");}).join("");}
+function drawTones(){
+$("tones").innerHTML=TONES.map(function(t){
+var pts=t[6].split(",").map(Number),n=pts.length;
+var d=pts.map(function(v,i){var x=10+i*(44/(n-1));var y=56-(v-1)*11;return(i?"L":"M")+x+" "+y;}).join(" ");
+var lines="";for(var k=0;k<5;k++){lines+='<line x1="6" x2="58" y1="'+(12+k*11)+'" y2="'+(12+k*11)+'"/>';}
+return '<button class="tone" data-s="'+t[3]+'" aria-label="Play '+t[0]+'"><svg viewBox="0 0 64 64" aria-hidden="true">'+lines+'<path d="'+d+'"/></svg><div><b>'+t[0]+'</b></div><div class="big">'+t[3]+'</div><div style="font-size:1.2rem">'+t[2]+'</div>'+(showZy()?'<div class="mut">'+t[4]+'</div>':'')+'<div>'+t[5]+'</div><div class="mut">'+t[1]+'</div></button>';
+}).join("");
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(b)say(b.getAttribute("data-s"));});
+$("zy").addEventListener("change",function(){drawChart();drawTones();if(cur&&!answered)drawQ();});
+
+document.querySelector(".tabs[role=tablist]").addEventListener("click",function(e){
+var b=e.target.closest("button[data-t]");if(!b)return;
+[0,1,2].forEach(function(i){var on=String(i)===b.getAttribute("data-t");$("t"+i).setAttribute("aria-selected",on);$("p"+i).hidden=!on;});
+if(b.getAttribute("data-t")==="2"&&!cur)newQ();
+});
+
+var mode="a",right=0,total=0,streak=0,cur=null,answered=false;
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function newQ(){
+var w=WORDS[Math.floor(Math.random()*WORDS.length)];
+var others=shuf(WORDS.filter(function(x){return x[0]!==w[0]&&x[1]!==w[1];})).slice(0,3);
+cur={w:w,opts:shuf([w].concat(others))};answered=false;
+$("fb").textContent="";$("next").hidden=true;drawQ();
+if(mode==="b")say(w[0]);
+}
+function drawQ(){
+var w=cur.w;
+$("prompt").innerHTML=mode==="a"?'<div class="big">'+w[0]+'</div><div class="sub">What is the pinyin?</div>':'<button class="pri" id="again" style="font-size:1.2rem">🔊 Play again</button><div class="sub">Which word did you hear?</div>';
+$("opts").innerHTML=cur.opts.map(function(o,i){return '<button data-o="'+i+'"'+(answered?" disabled":"")+'>'+(mode==="a"?o[1]:o[0])+'</button>';}).join("");
+if(mode==="b"){$("again").onclick=function(){say(cur.w[0]);};}
+}
+$("opts").addEventListener("click",function(e){
+var b=e.target.closest("button[data-o]");if(!b||answered)return;
+answered=true;total++;
+var i=+b.getAttribute("data-o"),ok=cur.opts[i][0]===cur.w[0];
+if(ok){right++;streak++;}else streak=0;
+[].forEach.call($("opts").children,function(x,k){x.disabled=true;if(cur.opts[k][0]===cur.w[0])x.classList.add("ok");else if(k===i)x.classList.add("no");});
+var w=cur.w;
+$("fb").innerHTML=(ok?"✅ Correct!":"❌ Not quite.")+'<br><b>'+w[0]+'</b> &nbsp;'+w[1]+(showZy()?' &nbsp;'+w[2]:'')+' &nbsp;= '+w[3];
+$("sc").textContent="Correct "+right+" / "+total;$("st").textContent="Streak "+streak;
+if(mode==="a")say(w[0]);
+$("next").hidden=false;
+});
+$("next").addEventListener("click",newQ);
+$("modes").addEventListener("click",function(e){
+var b=e.target.closest("button[data-m]");if(!b)return;mode=b.getAttribute("data-m");
+[].forEach.call($("modes").children,function(x){var on=x===b;x.setAttribute("aria-pressed",on);x.classList.toggle("pri",on);});
+newQ();
+});
+drawChart();drawTones();
+})();
+</script>
+</body>
+</html>
